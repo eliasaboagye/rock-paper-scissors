@@ -1,10 +1,16 @@
 
-
-
-
-function playGame(){
     let computerScore = 0;
-    let humanScore = 0;
+    let humanScore = 0;    
+    const cards = document.querySelector(".cards");
+    
+    const player = document.createElement("p");
+    const computer = document.createElement("p")
+    player.textContent = humanScore;
+    computer.textContent = computerScore;
+
+    document.querySelector(".Player").appendChild(player);
+    document.querySelector(".Computer").appendChild(computer);
+
     function getComputerChoice(){
         let choice = Math.floor(Math.random() * 3)
 
@@ -17,16 +23,26 @@ function playGame(){
                 return "scissors"
         }
     }
+    function getHumanChoice(e){   
+        let choice;    
+        const target = e.target.closest('.cards > div')
 
-    function getHumanChoice(){
-        let choice = prompt("rock, paper or scissors?")
-        return choice.toLowerCase();
+        switch(target.className){
+            case "card rock":
+                choice = "rock";
+            break;
+            case "card paper":
+                choice = "paper";
+            break;
+            case "card scissors":
+                choice = "scissors";
+        }
+        return choice;
     }
-
     function playround(humanChoice, computerChoice){
         let win;
         if(humanChoice === computerChoice){
-            console.log("It's tie in this round");
+            alert("It's tie in this round");
             return;
         }
         else if(humanChoice === "rock"){
@@ -38,32 +54,54 @@ function playGame(){
         }
     
         if (win){
-            console.log("You win this round!")
+            alert("You win this round!")
             humanScore++;
         }else{
-            console.log(`You lose! ${computerChoice} beats ${humanChoice}.`)
+            alert(`You lose! ${computerChoice} beats ${humanChoice}.`)
             computerScore++;
         }
     }   
 
-    for(let i = 0; i < 5; i++){
-        const humanSelection = getHumanChoice()
-        const computerSelection = getComputerChoice()
-        playround(humanSelection, computerSelection);
-        console.log(`You: ${humanScore}\nComputer: ${computerScore}`)
+
+
+// play the game for 5 rounds
+
+
+
+    
+    function playgame(e){
+        let computerSelection = getComputerChoice()
+        let humanSelection = getHumanChoice(e);
+        playround(humanSelection, computerSelection);        
+        player.textContent = humanScore;
+        computer.textContent = computerScore;
+        if(humanScore >= 5 || computerScore >= 5){
+            let message = (humanScore > computerScore) ? "Congratulations. You won!!" :
+            "You Lost. Better luck next time."
+            alert(message);
+            humanScore = 0;
+            computerScore = 0;
+        }
+
+         
     }
-    
-    if (humanScore === computerScore){
-        console.log("It's a tie.")
-        return;
-    } 
 
-    let message = (humanScore > computerScore) ? "Congratulations. You won!!" :
-    "You Lost. Better luck next time."
-    console.log(message);
-    return;
+    cards.addEventListener('click', playgame);
     
 
-}
+    
 
-playGame()
+
+
+  
+
+
+
+    
+
+
+
+
+
+
+
