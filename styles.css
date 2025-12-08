@@ -1,7 +1,10 @@
 *{
     background-color: rgb(21, 21, 61);
     color: white;
+    
+
 }
+
 h1{
     font-size: 64px;
     text-align: center;
@@ -38,4 +41,18 @@ h1{
 }
 .score > p{
     margin: 0;
+}
+.round, .outcome{
+    display: none;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 30px;
+    font-size: 48px;
+}
+
+button{
+    padding: 10px 20px;
+    border: 1px solid white;
+    border-radius: 10px;
 }

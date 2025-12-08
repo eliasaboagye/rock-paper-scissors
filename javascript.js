@@ -2,7 +2,13 @@
     let computerScore = 0;
     let humanScore = 0;    
     const cards = document.querySelector(".cards");
-    
+    const roundText = document.querySelector(".rndText");
+    const roundCard = document.querySelector(".round");
+    const roundOk = document.querySelector("#rndOk");
+    const finalOutcome = document.querySelector(".outcome");
+    const outcomeText = document.querySelector(".outcomeText");
+    const playAgain = document.querySelector("#playAgain"); 
+
     const player = document.createElement("p");
     const computer = document.createElement("p")
     player.textContent = humanScore;
@@ -16,11 +22,11 @@
 
         switch(choice){
             case 0:
-                return "rock"
+                return "👊"
             case 1:
-                return "paper"
+                return "🖐️"
             case 2:
-                return "scissors"
+                return "✌️"
         }
     }
     function getHumanChoice(e){   
@@ -29,69 +35,86 @@
 
         switch(target.className){
             case "card rock":
-                choice = "rock";
+                choice = "👊";
             break;
             case "card paper":
-                choice = "paper";
+                choice = "🖐️";
             break;
             case "card scissors":
-                choice = "scissors";
+                choice = "✌️";
         }
         return choice;
     }
     function playround(humanChoice, computerChoice){
         let win;
         if(humanChoice === computerChoice){
-            alert("It's tie in this round");
+            roundText.textContent = "It's tie in this round";
+
+            cards.setAttribute("style", "display: none");
+            roundCard.setAttribute("style", "display: flex");
             return;
         }
-        else if(humanChoice === "rock"){
-            win = (computerChoice === "scissors") ? true : false
-        }else if(humanChoice === "paper"){
-            win = (computerChoice === "rock") ? true : false
-        }else if(humanChoice === "scissors") {
-            win = (computerChoice === "paper") ? true : false
+        else if(humanChoice === "👊"){
+            win = (computerChoice === "✌️") ? true : false
+        }else if(humanChoice === "🖐️"){
+            win = (computerChoice === "👊") ? true : false
+        }else if(humanChoice === "✌️") {
+            win = (computerChoice === "🖐️") ? true : false
         }
     
         if (win){
-            alert("You win this round!")
+            roundText.textContent = `You won this round! ${humanChoice} beats ${computerChoice}.`;
             humanScore++;
         }else{
-            alert(`You lose! ${computerChoice} beats ${humanChoice}.`)
+            roundText.textContent = `You lost this round! ${computerChoice} beats ${humanChoice}.`;
             computerScore++;
         }
+        //display player's round win status
+        cards.setAttribute("style", "display: none");
+        roundCard.setAttribute("style", "display: flex");
     }   
-
-
-
-// play the game for 5 rounds
-
 
 
     
     function playgame(e){
         let computerSelection = getComputerChoice()
         let humanSelection = getHumanChoice(e);
-        playround(humanSelection, computerSelection);        
-        player.textContent = humanScore;
-        computer.textContent = computerScore;
-        if(humanScore >= 5 || computerScore >= 5){
-            let message = (humanScore > computerScore) ? "Congratulations. You won!!" :
-            "You Lost. Better luck next time."
-            alert(message);
-            humanScore = 0;
-            computerScore = 0;
-        }
+        playround(humanSelection, computerSelection);
 
-         
+        player.textContent = humanScore;
+        computer.textContent = computerScore;            
+
     }
 
     cards.addEventListener('click', playgame);
+
+    //move to next round on clicking ok
+    roundOk.addEventListener('click', () =>{            
+        roundCard.setAttribute("style", "display: none");
+    
+        if(humanScore >= 5 || computerScore >= 5){
+            outcomeText.textContent  = (humanScore > computerScore) ? "Congratulations. You won!!🎉" :
+            "You Lost. Better luck next time.😥" 
+            
+            //final results display and player's win status
+            finalOutcome.setAttribute("style", "display: flex");
+            
+            humanScore = 0;
+            computerScore = 0;
+        }else{
+
+            cards.setAttribute("style", "display: flex");
+        }
+    })
     
 
-    
-
-
+    //restarts game
+    playAgain.addEventListener('click', () =>{
+        finalOutcome.setAttribute("style", "display: none");
+        cards.setAttribute("style", "display: flex");
+        player.textContent = 0;
+        computer.textContent = 0;
+    });
 
   
 
